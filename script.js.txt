@@ -1,0 +1,73 @@
+function updateInputs() {
+  let f = document.getElementById("formula").value;
+  let box = document.getElementById("inputs");
+  box.innerHTML = "";
+
+  if (f === "v") {
+    box.innerHTML = `
+      <input id="s" placeholder="Distance s (m)">
+      <input id="t" placeholder="Time t (s)">
+    `;
+  }
+
+  if (f === "f") {
+    box.innerHTML = `
+      <input id="m" placeholder="Mass m (kg)">
+      <input id="a" placeholder="Acceleration a (m/s²)">
+    `;
+  }
+
+  if (f === "v2") {
+    box.innerHTML = `
+      <input id="i" placeholder="Current I (A)">
+      <input id="r" placeholder="Resistance R (Ω)">
+    `;
+  }
+}
+
+function calculate() {
+  let f = document.getElementById("formula").value;
+  let res = document.getElementById("result");
+
+  if (f === "v") {
+    let s = +document.getElementById("s").value;
+    let t = +document.getElementById("t").value;
+    let v = s / t;
+    res.innerHTML = `
+    <b>English:</b><br>
+    Velocity = Distance ÷ Time<br>
+    v = ${v.toFixed(2)} m/s<br><br>
+
+    <b>සිංහල:</b><br>
+    වේගය = දුර ÷ කාලය<br>
+    v = ${v.toFixed(2)} m/s`;
+  }
+
+  if (f === "f") {
+    let m = +document.getElementById("m").value;
+    let a = +document.getElementById("a").value;
+    let F = m * a;
+    res.innerHTML = `
+    <b>English:</b><br>
+    Force = m × a<br>
+    F = ${F.toFixed(2)} N<br><br>
+
+    <b>සිංහල:</b><br>
+    බලය = ද්‍රව්‍යමානය × වේගවර්ධනය<br>
+    F = ${F.toFixed(2)} N`;
+  }
+
+  if (f === "v2") {
+    let i = +document.getElementById("i").value;
+    let r = +document.getElementById("r").value;
+    let V = i * r;
+    res.innerHTML = `
+    <b>English:</b><br>
+    V = I × R<br>
+    V = ${V.toFixed(2)} V<br><br>
+
+    <b>සිංහල:</b><br>
+    වෝල්ටීයතාව = ධාරාව × ප්‍රතිරෝධය<br>
+    V = ${V.toFixed(2)} V`;
+  }
+}

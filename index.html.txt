@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>A/L Physics – Universal Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>A/L Physics Universal Calculator</h1>
+<p>සිංහල / English – Any Numerical</p>
+
+<div class="card">
+
+  <label>Select Formula | සූත්‍රය තෝරන්න</label>
+  <select id="formula" onchange="updateInputs()">
+    <option value="">-- Select --</option>
+    <option value="v">Velocity (v = s / t)</option>
+    <option value="f">Force (F = m × a)</option>
+    <option value="v2">Ohm’s Law (V = I × R)</option>
+  </select>
+
+  <div id="inputs"></div>
+
+  <button onclick="calculate()">Calculate | ගණනය කරන්න</button>
+
+  <div class="result" id="result"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
